@@ -73,9 +73,10 @@ namespace KafeOtomasyonu
                             int satisId;
                             using (var cmdSatis = new System.Data.SqlClient.SqlCommand(satisSorgu, baglanti, islem))
                             {
+                                int aktifPersonelId = UserSession.PersonelID > 0 ? UserSession.PersonelID : 1;
+
                                 cmdSatis.Parameters.AddWithValue("@SatisTarihi", DateTime.Now);
-                                // Aktif personel ID'n varsa onu ver; yoksa geçerli bir PersonelID yaz veya DBNull.Value kullan
-                                cmdSatis.Parameters.AddWithValue("@PersonelID", 1);
+                                cmdSatis.Parameters.AddWithValue("@PersonelID", aktifPersonelId);
                                 cmdSatis.Parameters.AddWithValue("@OdemeTipID", odemeTipId);
                                 cmdSatis.Parameters.AddWithValue("@ToplamTutar", toplamTutar);
                                 cmdSatis.Parameters.AddWithValue("@SatisDurumu", 1);

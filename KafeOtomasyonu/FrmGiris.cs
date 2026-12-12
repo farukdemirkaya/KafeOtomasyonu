@@ -72,27 +72,29 @@ namespace KafeOtomasyonu
                 return;
             }
 
-            if (txtPin.Text.Length != 4)
+            string girilenSifre = txtPin.Text.Trim(); // Şifre TextBox'ın adı farklıysa (ör. txtSifre) burayı değiştir
+            if (string.IsNullOrWhiteSpace(girilenSifre))
             {
-                MessageBox.Show("Lütfen 4 haneli şifrenizi eksiksiz giriniz.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Lütfen şifrenizi giriniz.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // ComboBox SelectedValue bazen DataRowView dönebilir, güvenli dönüşüm yapalım
             if (!int.TryParse(cmbPersonel.SelectedValue.ToString(), out int seciliPersonelID))
             {
                 MessageBox.Show("Personel bilgisi okunamadı.", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            string sorgu = @"SELECT PersonelID, AdSoyad, KullaniciAdi, RolID 
-                     FROM Personel 
-                     WHERE PersonelID = @pid AND PinKodu = @pin AND AktifMi = 1";
+            string sorgu = @"SELECT PersonelID, AdSoyad, KullaniciAdi, RolID
+                     FROM [dbo].[Personel]
+                     WHERE PersonelID = @pid
+                       AND SifreHash = @sifre
+                       AND ISNULL(AktifMi, 1) = 1";
 
             SqlParameter[] parametreler =
             {
-        new SqlParameter("@pid", seciliPersonelID),
-        new SqlParameter("@pin", txtPin.Text.Trim())
+        new SqlParameter("@pid", SqlDbType.Int) { Value = seciliPersonelID },
+        new SqlParameter("@sifre", SqlDbType.NVarChar, 255) { Value = girilenSifre }
     };
 
             DataTable dt = _vt.VeriGetir(sorgu, parametreler);
@@ -108,18 +110,15 @@ namespace KafeOtomasyonu
 
                 txtPin.Clear();
 
-               
                 FrmAnaMenu anaMenu = new FrmAnaMenu();
                 this.Hide();
                 anaMenu.ShowDialog();
                 this.Show();
                 PersonelleriGetir();
-
-               
             }
             else
             {
-                MessageBox.Show("Hatalı PIN kodu! Lütfen tekrar deneyiniz.", "Giriş Başarısız", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Hatalı şifre! Lütfen tekrar deneyiniz.", "Giriş Başarısız", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 txtPin.Clear();
             }
         }

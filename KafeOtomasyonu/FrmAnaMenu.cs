@@ -22,14 +22,86 @@ namespace KafeOtomasyonu
 
         private void button5_Click(object sender, EventArgs e)
         {
-
+            FrmSatisGecmisi satisGecmisiFormu = new FrmSatisGecmisi();
+            this.Hide();
+            satisGecmisiFormu.ShowDialog();
+            this.Show();
         }
+        private void SatisIptalButonunuOrtala()
+        {
+            if (btnSatisIptal == null) return;
 
+            Control kapsayici = btnSatisIptal.Parent;
+            if (kapsayici == null) return;
+
+            // Yatayda tam ortala
+            int yeniSol = (kapsayici.ClientSize.Width - btnSatisIptal.Width) / 2;
+            btnSatisIptal.Left = Math.Max(0, yeniSol);
+
+            // Alt kenardan taşmaması için form yüksekliğini kontrol et
+            int altBosluk = 24;
+            int gerekliYukseklik = this.PointToClient(btnSatisIptal.Parent.PointToScreen(btnSatisIptal.Location)).Y
+                                   + btnSatisIptal.Height + altBosluk;
+
+            if (this.ClientSize.Height < gerekliYukseklik)
+            {
+                this.ClientSize = new Size(this.ClientSize.Width, gerekliYukseklik);
+            }
+        }
         private void FrmAnaMenu_Load(object sender, EventArgs e)
         {
             KullaniciBilgisiVeYetkiAyarla();
             DashboardGuncelle();
+            DurumKutulariniEsitle();
+            AnaMenuYerlesiminiDuzenle();
+            SatisIptalButonunuOrtala();
+        }
+        private void AnaMenuYerlesiminiDuzenle()
+        {
+            // 1. Kasa Durumu kutusunu Stok Durumu kutusuyla aynı boyuta ve hizaya getir
+            if (pnlKritikStok != null && pnlKasaDurumu != null)
+            {
+                pnlKasaDurumu.Size = pnlKritikStok.Size;
+                pnlKasaDurumu.Top = pnlKritikStok.Top;
+            }
 
+            if (lblKasaDurumu != null)
+            {
+                lblKasaDurumu.AutoSize = false;
+                lblKasaDurumu.Dock = DockStyle.Fill;
+                lblKasaDurumu.TextAlign = ContentAlignment.MiddleLeft;
+            }
+
+            // 2. SATIŞ İPTAL butonunu sol sütundaki butonlarla aynı genişlik/yükseklikte hizala
+            if (btnSatisGecmisi != null && btnSatisIptal != null)
+            {
+                btnSatisIptal.Size = btnSatisGecmisi.Size;
+                btnSatisIptal.Left = btnSatisGecmisi.Left;
+
+                // Alt kenarda sıkışmaması için formun ClientSize yüksekliğini kontrol et
+                int gerekliAltBosluk = 24;
+                int butonAltKenar = btnSatisIptal.Bottom + gerekliAltBosluk;
+                if (this.ClientSize.Height < butonAltKenar)
+                {
+                    this.ClientSize = new Size(this.ClientSize.Width, butonAltKenar);
+                }
+            }
+        }
+        private void DurumKutulariniEsitle()
+        {
+            // Kontrol adların pnlStokDurumu / pnlKasaDurumu veya lblStokDurumu / lblKasaDurumu ise kendi adlarınla eşleştir
+            if (pnlKritikStok != null && pnlKasaDurumu != null)
+            {
+                pnlKasaDurumu.Size = pnlKritikStok.Size;
+                pnlKasaDurumu.Top = pnlKritikStok.Top;
+            }
+
+            if (pnlKritikStok != null && lblKasaDurumu != null)
+            {
+                lblKasaDurumu.AutoSize = false;
+                lblKasaDurumu.Dock = DockStyle.Fill;
+                lblKasaDurumu.TextAlign = ContentAlignment.MiddleLeft;
+            }
         }
         private void OzetLabelSinirlariniAyarla()
         {
@@ -74,9 +146,8 @@ namespace KafeOtomasyonu
 
                 // 1. GÜNÜN CİROSU
                 string ciroSorgu = @"SELECT ISNULL(SUM(ToplamTutar), 0)
-                                     FROM Satislar
-                                     WHERE CAST(SatisTarihi AS DATE) = CAST(GETDATE() AS DATE)
-                                     AND SatisDurumu = 'Tamamlandı'";
+                     FROM Satislar
+                     WHERE CAST(SatisTarihi AS DATE) = CAST(GETDATE() AS DATE)";
                 DataTable dtCiro = _vt.VeriGetir(ciroSorgu);
                 decimal gunlukCiro = (dtCiro != null && dtCiro.Rows.Count > 0 && dtCiro.Rows[0][0] != DBNull.Value)
                     ? Convert.ToDecimal(dtCiro.Rows[0][0])
@@ -175,6 +246,49 @@ namespace KafeOtomasyonu
         {
             UserSession.Temizle();
             this.Close();
+        }
+
+        private void btnKasaKapanis_Click(object sender, EventArgs e)
+        {
+            FrmKasaKapanis kapanisFormu = new FrmKasaKapanis();
+            this.Hide();
+            kapanisFormu.ShowDialog();
+            this.Show();
+
+            // Kapanış kaydedildiyse Kasa Durumu kartını anlık güncellemek için
+            DashboardGuncelle();
+        }
+
+        private void btnPdfRaporlar_Click(object sender, EventArgs e)
+        {
+            FrmGecmisKasaRaporlari raporFormu = new FrmGecmisKasaRaporlari();
+            this.Hide();
+            raporFormu.ShowDialog();
+            this.Show();
+        }
+
+        private void btnStokUrun_Click(object sender, EventArgs e)
+        {
+            FrmStokYonetimi stokFormu = new FrmStokYonetimi();
+            this.Hide();    
+            stokFormu.ShowDialog();
+            this.Show();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            FrmSatisIptal satisIptalFormu = new FrmSatisIptal();    
+            this.Hide();
+            satisIptalFormu.ShowDialog();
+            this.Show();
+        }
+
+        private void btnPersonelYonetim_Click(object sender, EventArgs e)
+        {
+            FrmPersonelYonetimi personelFormu = new FrmPersonelYonetimi();
+            this.Hide();
+            personelFormu.ShowDialog();
+            this.Show();
         }
     }
 }

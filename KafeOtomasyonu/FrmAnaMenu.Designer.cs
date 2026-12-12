@@ -44,6 +44,7 @@
             this.btnPdfRaporlar = new System.Windows.Forms.Button();
             this.btnSatisGecmisi = new System.Windows.Forms.Button();
             this.btnPersonelYonetim = new System.Windows.Forms.Button();
+            this.btnSatisIptal = new System.Windows.Forms.Button();
             this.pnlUst.SuspendLayout();
             this.pnlGunlukCiro.SuspendLayout();
             this.pnlKritikStok.SuspendLayout();
@@ -148,7 +149,7 @@
             this.btnKasaSatis.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btnKasaSatis.Location = new System.Drawing.Point(1, 273);
             this.btnKasaSatis.Name = "btnKasaSatis";
-            this.btnKasaSatis.Size = new System.Drawing.Size(325, 156);
+            this.btnKasaSatis.Size = new System.Drawing.Size(325, 127);
             this.btnKasaSatis.TabIndex = 6;
             this.btnKasaSatis.Text = "KASA / SATIŞ EKRANI";
             this.btnKasaSatis.UseVisualStyleBackColor = true;
@@ -159,57 +160,74 @@
             this.btnKasaKapanis.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btnKasaKapanis.Location = new System.Drawing.Point(380, 273);
             this.btnKasaKapanis.Name = "btnKasaKapanis";
-            this.btnKasaKapanis.Size = new System.Drawing.Size(325, 156);
+            this.btnKasaKapanis.Size = new System.Drawing.Size(325, 127);
             this.btnKasaKapanis.TabIndex = 6;
             this.btnKasaKapanis.Text = "KASA KAPANIŞI (Z-RAPORU)";
             this.btnKasaKapanis.UseVisualStyleBackColor = true;
+            this.btnKasaKapanis.Click += new System.EventHandler(this.btnKasaKapanis_Click);
             // 
             // btnStokUrun
             // 
             this.btnStokUrun.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btnStokUrun.Location = new System.Drawing.Point(756, 273);
             this.btnStokUrun.Name = "btnStokUrun";
-            this.btnStokUrun.Size = new System.Drawing.Size(325, 156);
+            this.btnStokUrun.Size = new System.Drawing.Size(325, 127);
             this.btnStokUrun.TabIndex = 6;
             this.btnStokUrun.Text = "STOK - ÜRÜN YÖNETİMİ";
             this.btnStokUrun.UseVisualStyleBackColor = true;
+            this.btnStokUrun.Click += new System.EventHandler(this.btnStokUrun_Click);
             // 
             // btnPdfRaporlar
             // 
             this.btnPdfRaporlar.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btnPdfRaporlar.Location = new System.Drawing.Point(757, 455);
+            this.btnPdfRaporlar.Location = new System.Drawing.Point(757, 426);
             this.btnPdfRaporlar.Name = "btnPdfRaporlar";
-            this.btnPdfRaporlar.Size = new System.Drawing.Size(325, 156);
+            this.btnPdfRaporlar.Size = new System.Drawing.Size(325, 127);
             this.btnPdfRaporlar.TabIndex = 6;
             this.btnPdfRaporlar.Text = "GEÇMİŞ KASA RAPORLARI (PDF)";
             this.btnPdfRaporlar.UseVisualStyleBackColor = true;
+            this.btnPdfRaporlar.Click += new System.EventHandler(this.btnPdfRaporlar_Click);
             // 
             // btnSatisGecmisi
             // 
             this.btnSatisGecmisi.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btnSatisGecmisi.Location = new System.Drawing.Point(4, 450);
+            this.btnSatisGecmisi.Location = new System.Drawing.Point(1, 426);
             this.btnSatisGecmisi.Name = "btnSatisGecmisi";
-            this.btnSatisGecmisi.Size = new System.Drawing.Size(325, 156);
+            this.btnSatisGecmisi.Size = new System.Drawing.Size(325, 127);
             this.btnSatisGecmisi.TabIndex = 6;
-            this.btnSatisGecmisi.Text = "SATIŞ GEÇMİŞİ - İPTAL";
+            this.btnSatisGecmisi.Text = "SATIŞ GEÇMİŞİ";
             this.btnSatisGecmisi.UseVisualStyleBackColor = true;
             this.btnSatisGecmisi.Click += new System.EventHandler(this.button5_Click);
             // 
             // btnPersonelYonetim
             // 
             this.btnPersonelYonetim.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btnPersonelYonetim.Location = new System.Drawing.Point(380, 450);
+            this.btnPersonelYonetim.Location = new System.Drawing.Point(380, 426);
             this.btnPersonelYonetim.Name = "btnPersonelYonetim";
-            this.btnPersonelYonetim.Size = new System.Drawing.Size(325, 156);
+            this.btnPersonelYonetim.Size = new System.Drawing.Size(325, 127);
             this.btnPersonelYonetim.TabIndex = 6;
             this.btnPersonelYonetim.Text = "PERSONEL YÖNETİMİ";
             this.btnPersonelYonetim.UseVisualStyleBackColor = true;
+            this.btnPersonelYonetim.Click += new System.EventHandler(this.btnPersonelYonetim_Click);
+            // 
+            // btnSatisIptal
+            // 
+            this.btnSatisIptal.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.btnSatisIptal.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnSatisIptal.Location = new System.Drawing.Point(380, 579);
+            this.btnSatisIptal.Name = "btnSatisIptal";
+            this.btnSatisIptal.Size = new System.Drawing.Size(325, 127);
+            this.btnSatisIptal.TabIndex = 7;
+            this.btnSatisIptal.Text = "SATIŞ İPTAL";
+            this.btnSatisIptal.UseVisualStyleBackColor = true;
+            this.btnSatisIptal.Click += new System.EventHandler(this.button1_Click);
             // 
             // FrmAnaMenu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1090, 744);
+            this.ClientSize = new System.Drawing.Size(1090, 727);
+            this.Controls.Add(this.btnSatisIptal);
             this.Controls.Add(this.btnPersonelYonetim);
             this.Controls.Add(this.btnSatisGecmisi);
             this.Controls.Add(this.btnPdfRaporlar);
@@ -255,5 +273,6 @@
         private System.Windows.Forms.Button btnPdfRaporlar;
         private System.Windows.Forms.Button btnSatisGecmisi;
         private System.Windows.Forms.Button btnPersonelYonetim;
+        private System.Windows.Forms.Button btnSatisIptal;
     }
 }
