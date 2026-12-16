@@ -304,5 +304,5 @@ KafeOtomasyonu/
 ---
 
 <p align="center">
-  <sub>Geliştirici: <a href="https://github.com/farukdemirkaya">Faruk Demirkaya</a> · Beğendiyseniz ⭐ vermeyi unutmayın!</sub>
+  <sub>Geliştiren: <a href="https://github.com/farukdemirkaya">Ömer Faruk Demirkaya</a> · Beğendiyseniz ⭐ vermeyi unutmayın!</sub>
 </p>
